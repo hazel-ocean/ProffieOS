@@ -289,6 +289,18 @@ export def "fonts sync" [
             msg: $'Unsafe preset paths: ($unsafe.name | str join ", ")'
         }
     }
+    # rsync cannot copy a font folder onto a file of the same name, and
+    # would stop partway through the sync.
+    let blocked = $items | where {|i|
+        let dest = $card | path join $i.name
+        $i.dir and ($dest | path exists) and (($dest | path type) != dir)
+    }
+    if ($blocked | is-not-empty) {
+        error make --unspanned {
+            msg: $'Files on the card block font folders: ($blocked.name | str join ", ")'
+            help: 'Delete or rename these files on the card, then sync again.'
+        }
+    }
     # FAT keeps mtimes to 2 s, and stores no owner or mode.
     let rsync_args = [
         --recursive
