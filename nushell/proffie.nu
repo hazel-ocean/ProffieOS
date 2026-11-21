@@ -415,6 +415,8 @@ export def "fonts sync" [
 
     print ''
     print ($results | table)
+    # Gets the copies onto the card even if the user keeps it mounted.
+    if not $dry_run { ^sync }
     let ejectable = (
         not $dry_run
         and ($card | path expand | str starts-with '/Volumes/')
