@@ -40,9 +40,24 @@ public:
             BUTTON_AUX,
             EVENT_FIRST_SAVED_CLICK_SHORT,
             MODE_ON);
+      // Mirrors the stock volume menu flag, which is private to
+      // SaberSA22CButtons. Only this event toggles it.
+      case EVENTID(BUTTON_AUX, EVENT_FIRST_CLICK_LONG, MODE_OFF):
+        volume_menu_ = !volume_menu_;
+        break;
+      // Pointing up turns the next font click into a previous font click.
+      case EVENTID(BUTTON_AUX, EVENT_FIRST_CLICK_SHORT, MODE_OFF):
+        if (!volume_menu_ && fusor.angle1() > M_PI / 3) {
+          previous_preset();
+          return true;
+        }
+        break;
     }
     return SaberSA22CButtons::Event2(button, event, modifiers);
   }
+
+private:
+  bool volume_menu_ = false;
 };
 #endif
 
