@@ -11,7 +11,6 @@ const unsigned int maxLedsPerStrip = 144;
 #define ENABLE_SD
 #define IDLE_OFF_TIME 30000
 #define SA22C_TWIST_OFF
-#define SA22C_TWIST_ON
 #define SA22C_STAB_ON
 #define FEMALE_TALKIE_VOICE
 #endif
