@@ -307,6 +307,8 @@ export def "fonts sync" [
         --times
         --modify-window=1
         --exclude=.DS_Store
+        # macOS writes ._* files to hold extended attributes on FAT.
+        --exclude=._*
         --itemize-changes
         --mkpath
         ...(if $dry_run { [--dry-run] } else { [] })
