@@ -25,6 +25,10 @@
   Each synced font folder becomes an exact copy of the library's, so files
   in it that the library lacks are deleted. Other files on the card stay.
   It lists each font or track that the library lacks. Preview with `-n`.
+  It shows the changes to each font or track and asks before it syncs.
+  Enter accepts, unless the sync deletes files. `-y` accepts every
+  change. At the end, it offers to eject a card under `/Volumes`, and
+  Enter declines.
 - `proffie upstream sync` fetches upstream, fast-forwards `master`, and
   pushes `master` and tags to `origin`. `--no-push` skips the push. It
   lists releases newer than the base of `hazels-sabers`.

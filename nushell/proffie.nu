@@ -258,16 +258,67 @@ def preset-assets [config: path]: nothing -> record {
     }
 }
 
+# One key, no Enter needed.
+def confirm-prompt [
+    message: string
+    --default-yes  # Enter answers yes
+]: nothing -> bool {
+    let hint = if $default_yes { '(Y/n)' } else { '(y/N)' }
+    print --no-newline $'($message) ($hint) > '
+    let key = (input listen --types [key]).code? | default '' | str lowercase
+    print $key  # `input listen` does not echo
+    if $default_yes { $key in [enter y] } else { $key == 'y' }
+}
+
+def rsync-changes [name: string, args: list<string>]: nothing -> record {
+    let result = ^rsync ...$args | complete
+    if $result.exit_code != 0 {
+        error make --unspanned {
+            msg: $'rsync failed for ($name)'
+            help: ($result.stderr | str trim)
+        }
+    }
+    let lines = $result.stdout | lines
+    {
+        # --itemize-changes prints an 11-character code, a space, the path.
+        copied: (
+            $lines
+            | where ($it | str starts-with '>f')
+            | each { str substring 12.. }
+        )
+        deleted: (
+            $lines
+            | where ($it | str starts-with '*deleting')
+            | each { str replace --regex '^\*deleting\s+' '' }
+        )
+    }
+}
+
+def print-changes [name: string, changes: record]: nothing -> nothing {
+    print ''
+    print $'(ansi light_blue)($name)(ansi reset)'
+    for file in $changes.copied {
+        print $'  (ansi green)+ ($file)(ansi reset)'
+    }
+    for file in $changes.deleted {
+        print $'  (ansi red)- ($file)(ansi reset)'
+    }
+}
+
 # Copy the fonts and tracks a saber's presets name to its SD card.
 #
 # Sources are in `Sound Fonts/Library`, beside the repo. Each synced font
 # folder becomes an exact copy: files the library lacks are deleted from
 # it. Everything else on the card stays. Lists what the library lacks.
+#
+# Asks before each font or track that changes. Enter syncs it, unless the
+# sync deletes files. At the end, offers to eject the card.
 export def "fonts sync" [
     id: string@saber-ids  # The saber whose presets to read
     card: path  # The mounted SD card, e.g. /Volumes/SABER
     --dry-run (-n)  # Show what would be copied and deleted
-]: nothing -> table {
+    --yes (-y)  # Sync every change without asking
+]: nothing -> nothing {
     let saber = resolve $id (metadata $id).span
     if not ($card | path exists) {
         error make {
@@ -311,10 +362,9 @@ export def "fonts sync" [
         --exclude=._*
         --itemize-changes
         --mkpath
-        ...(if $dry_run { [--dry-run] } else { [] })
     ]
 
-    $items | each {|item|
+    let results = $items | each {|item|
         let src = $library | path join $item.name
         let dest = $card | path join $item.name
         if not ($src | path exists) {
@@ -326,24 +376,51 @@ export def "fonts sync" [
                 deleted: 0
             }
         }
-        let result = if $item.dir {
-            ^rsync ...$rsync_args --delete $'($src)/' $dest | complete
+        let paths = if $item.dir {
+            [--delete $'($src)/' $dest]
         } else {
-            ^rsync ...$rsync_args $src $dest | complete
+            [$src $dest]
         }
-        if $result.exit_code != 0 {
-            error make --unspanned {
-                msg: $'rsync failed for ($item.name)'
-                help: ($result.stderr | str trim)
-            }
-        }
-        let changes = $result.stdout | lines
-        {
+        let plan = rsync-changes $item.name [...$rsync_args --dry-run ...$paths]
+        let row = {
             kind: $item.kind
             name: $item.name
-            status: (if $dry_run { 'would sync' } else { 'synced' })
-            copied: ($changes | where ($it | str starts-with '>f') | length)
-            deleted: ($changes | where ($it | str starts-with '*deleting') | length)
+            status: 'unchanged'
+            copied: ($plan.copied | length)
+            deleted: ($plan.deleted | length)
         }
+        if ($plan.copied | is-empty) and ($plan.deleted | is-empty) {
+            return $row
+        }
+        if $dry_run {
+            return ($row | update status 'would sync')
+        }
+        if not $yes {
+            print-changes $item.name $plan
+            let accepted = if ($plan.deleted | is-empty) {
+                confirm-prompt --default-yes 'Sync?'
+            } else {
+                confirm-prompt 'Sync?'
+            }
+            if not $accepted {
+                return ($row | update status 'skipped')
+            }
+        }
+        let done = rsync-changes $item.name [...$rsync_args ...$paths]
+        $row
+        | update status 'synced'
+        | update copied ($done.copied | length)
+        | update deleted ($done.deleted | length)
+    }
+
+    print ''
+    print ($results | table)
+    let ejectable = (
+        not $dry_run
+        and ($card | path expand | str starts-with '/Volumes/')
+        and (is-terminal --stdin)
+    )
+    if $ejectable and (confirm-prompt $'Eject ($card)?') {
+        ^diskutil eject $card
     }
 }
