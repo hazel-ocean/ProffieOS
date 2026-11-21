@@ -70,39 +70,6 @@ Preset presets[] = {
 
 	//OG Trilogy
 
-	{ "Luke_ANH_Training;common", "tracks/Luke_ANH.wav",
-	StylePtr<Layers<
-  Layers<
-    RandomPerLEDFlicker<Rgb<110,225,255>,Rgb<55,113,128>>,
-    AudioFlickerL<RotateColorsX<Variation,Rgb<73,150,191>>>>,
-  LockupTrL<Layers<AlphaL<Blinking<LemonChiffon,Strobe<Rgb<239,182,43>,Moccasin,15,30>,60,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Scale<SlowNoise<Int<3000>>,Int<8000>,Int<18000>>>>,AlphaL<Blinking<BrownNoiseFlicker<LemonChiffon,Moccasin,50>,BrownNoiseFlicker<LemonChiffon,Rgb<239,182,43>,50>,100,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Int<14599>>>>,TrConcat<TrInstant,AlphaL<Blinking<White,Strobe<BrownNoiseFlicker<Moccasin,Rgb<239,182,43>,500>,White,15,30>,60,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Scale<SlowNoise<Int<3000>>,Int<25000>,Int<32000>>>>,TrFade<300>>,TrSmoothFade<250>,SaberBase::LOCKUP_NORMAL>,
-  ResponsiveLightningBlockL<Strobe<White,AudioFlicker<White,White>,50,1>,TrConcat<TrInstant,AlphaL<Azure,Bump<Int<12000>,Int<18000>>>,TrFade<500>>,TrConcat<TrInstant,HumpFlickerL<AlphaL<LemonChiffon,Int<16000>>,30>,TrSmoothFade<600>>>,
-  ResponsiveStabL<OrangeRed>,
-  ResponsiveBlastWaveL<Sparkle<OrangeRed,White,9999,399>,Int<500>,Scale<SwingSpeed<200>,Int<200>,Int<200>>,Int<999>,Int<25000>>,
-  TransitionEffectL<TrConcat<TrInstant,Moccasin,TrDelay<25>,AlphaL<TransitionEffect<TransitionEffect<Sparkle<Rgb<212,175,55>,Rgb<180,130,0>>,Sparkle<Rgb<212,175,55>>,TrInstant,TrFade<300>,EFFECT_CLASH>,NavajoWhite,TrInstant,TrDelay<150>,EFFECT_CLASH>,Bump<Scale<BladeAngle<>,Int<25000>,Int<8000>>,Int<18000>>>,TrFade<600>>,EFFECT_CLASH>,
-  LockupTrL<AlphaL<BrownNoiseFlickerL<White,Int<300>>,SmoothStep<Int<30000>,Int<5000>>>,TrWipeIn<400>,TrFade<300>,SaberBase::LOCKUP_DRAG>,
-  LockupTrL<AlphaL<Mix<TwistAngle<>,Red,Orange>,SmoothStep<Int<27000>,Int<5000>>>,TrWipeIn<600>,TrFade<600>,SaberBase::LOCKUP_MELT>,
-  InOutTrL<TrWipe<250>,TrWipeIn<1200>>>>(),
-
-		//Ice Blue CC
-
-	/* copyright Fett263 Rotoscope (Crystal Chamber) OS6 Style
-	https://fett263.com/fett263-proffieOS6-style-library.html#Rotoscope
-	OS6.7 v4.021
-	Single Style
-	Base Style: Hyper Responsive Rotoscope (Original Trilogy)
-
-
-	Base Color: Rgb<110,225,255> (0)
-
-	--Effects Included--
-	Preon Effect: Pulsing (Base Color)
-	Ignition Effect: Instant
-	Retraction Effect: Fade Out
-	*/
-	StylePtr<Layers<Mix<HoldPeakF<SwingSpeed<250>,Scale<SwingAcceleration<100>,Int<50>,Int<500>>,Scale<SwingAcceleration<>,Int<20000>,Int<10000>>>,RandomFlicker<StripesX<Int<15000>,Scale<HoldPeakF<SwingSpeed<200>,Scale<SwingAcceleration<100>,Int<50>,Int<300>>,Scale<SwingAcceleration<100>,Int<24000>,Int<16000>>>,Int<-3200>,Int<-200>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<7710>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<19276>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,InOutTrL<TrInstant,TrFadeX<RetractionTime<0>>>,TransitionEffectL<TrConcat<TrFadeX<Mult<Int<4096>,WavLen<EFFECT_PREON>>>,AlphaL<PulsingL<RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Int<800>>,SmoothStep<IntArg<PREON_SIZE_ARG,32768>,Int<-4000>>>,TrDelayX<Mult<Int<28672>,WavLen<EFFECT_PREON>>>>,EFFECT_PREON>>>(),
-	"Luke - ANH Training"},
-
 	{ "Luke_ANH_Graflex;common", "tracks/Luke_ANH.wav",
 	StylePtr<Layers<
   Layers<
@@ -135,6 +102,39 @@ Preset presets[] = {
 	*/
 	StylePtr<Layers<Mix<HoldPeakF<SwingSpeed<250>,Scale<SwingAcceleration<100>,Int<50>,Int<500>>,Scale<SwingAcceleration<>,Int<20000>,Int<10000>>>,RandomFlicker<StripesX<Int<15000>,Scale<HoldPeakF<SwingSpeed<200>,Scale<SwingAcceleration<100>,Int<50>,Int<300>>,Scale<SwingAcceleration<100>,Int<24000>,Int<16000>>>,Int<-3200>,Int<-200>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<7710>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<19276>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,InOutTrL<TrInstant,TrFadeX<RetractionTime<0>>>,TransitionEffectL<TrConcat<TrFadeX<Mult<Int<4096>,WavLen<EFFECT_PREON>>>,AlphaL<PulsingL<RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Int<800>>,SmoothStep<IntArg<PREON_SIZE_ARG,32768>,Int<-4000>>>,TrDelayX<Mult<Int<28672>,WavLen<EFFECT_PREON>>>>,EFFECT_PREON>>>(),
 	"Luke - ANH Graflex"},
+
+	{ "Luke_ANH_Training;common", "tracks/Luke_ANH.wav",
+	StylePtr<Layers<
+  Layers<
+    RandomPerLEDFlicker<Rgb<110,225,255>,Rgb<55,113,128>>,
+    AudioFlickerL<RotateColorsX<Variation,Rgb<73,150,191>>>>,
+  LockupTrL<Layers<AlphaL<Blinking<LemonChiffon,Strobe<Rgb<239,182,43>,Moccasin,15,30>,60,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Scale<SlowNoise<Int<3000>>,Int<8000>,Int<18000>>>>,AlphaL<Blinking<BrownNoiseFlicker<LemonChiffon,Moccasin,50>,BrownNoiseFlicker<LemonChiffon,Rgb<239,182,43>,50>,100,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Int<14599>>>>,TrConcat<TrInstant,AlphaL<Blinking<White,Strobe<BrownNoiseFlicker<Moccasin,Rgb<239,182,43>,500>,White,15,30>,60,500>,Bump<Scale<BladeAngle<5000,28000>,Scale<BladeAngle<8000,16000>,Int<3000>,Int<44000>>,Int<3000>>,Scale<SlowNoise<Int<3000>>,Int<25000>,Int<32000>>>>,TrFade<300>>,TrSmoothFade<250>,SaberBase::LOCKUP_NORMAL>,
+  ResponsiveLightningBlockL<Strobe<White,AudioFlicker<White,White>,50,1>,TrConcat<TrInstant,AlphaL<Azure,Bump<Int<12000>,Int<18000>>>,TrFade<500>>,TrConcat<TrInstant,HumpFlickerL<AlphaL<LemonChiffon,Int<16000>>,30>,TrSmoothFade<600>>>,
+  ResponsiveStabL<OrangeRed>,
+  ResponsiveBlastWaveL<Sparkle<OrangeRed,White,9999,399>,Int<500>,Scale<SwingSpeed<200>,Int<200>,Int<200>>,Int<999>,Int<25000>>,
+  TransitionEffectL<TrConcat<TrInstant,Moccasin,TrDelay<25>,AlphaL<TransitionEffect<TransitionEffect<Sparkle<Rgb<212,175,55>,Rgb<180,130,0>>,Sparkle<Rgb<212,175,55>>,TrInstant,TrFade<300>,EFFECT_CLASH>,NavajoWhite,TrInstant,TrDelay<150>,EFFECT_CLASH>,Bump<Scale<BladeAngle<>,Int<25000>,Int<8000>>,Int<18000>>>,TrFade<600>>,EFFECT_CLASH>,
+  LockupTrL<AlphaL<BrownNoiseFlickerL<White,Int<300>>,SmoothStep<Int<30000>,Int<5000>>>,TrWipeIn<400>,TrFade<300>,SaberBase::LOCKUP_DRAG>,
+  LockupTrL<AlphaL<Mix<TwistAngle<>,Red,Orange>,SmoothStep<Int<27000>,Int<5000>>>,TrWipeIn<600>,TrFade<600>,SaberBase::LOCKUP_MELT>,
+  InOutTrL<TrWipe<250>,TrWipeIn<1200>>>>(),
+
+		//Ice Blue CC
+
+	/* copyright Fett263 Rotoscope (Crystal Chamber) OS6 Style
+	https://fett263.com/fett263-proffieOS6-style-library.html#Rotoscope
+	OS6.7 v4.021
+	Single Style
+	Base Style: Hyper Responsive Rotoscope (Original Trilogy)
+
+
+	Base Color: Rgb<110,225,255> (0)
+
+	--Effects Included--
+	Preon Effect: Pulsing (Base Color)
+	Ignition Effect: Instant
+	Retraction Effect: Fade Out
+	*/
+	StylePtr<Layers<Mix<HoldPeakF<SwingSpeed<250>,Scale<SwingAcceleration<100>,Int<50>,Int<500>>,Scale<SwingAcceleration<>,Int<20000>,Int<10000>>>,RandomFlicker<StripesX<Int<15000>,Scale<HoldPeakF<SwingSpeed<200>,Scale<SwingAcceleration<100>,Int<50>,Int<300>>,Scale<SwingAcceleration<100>,Int<24000>,Int<16000>>>,Int<-3200>,Int<-200>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<7710>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Mix<Int<19276>,Black,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>>,InOutTrL<TrInstant,TrFadeX<RetractionTime<0>>>,TransitionEffectL<TrConcat<TrFadeX<Mult<Int<4096>,WavLen<EFFECT_PREON>>>,AlphaL<PulsingL<RgbArg<BASE_COLOR_ARG,Rgb<110,225,255>>,Int<800>>,SmoothStep<IntArg<PREON_SIZE_ARG,32768>,Int<-4000>>>,TrDelayX<Mult<Int<28672>,WavLen<EFFECT_PREON>>>>,EFFECT_PREON>>>(),
+	"Luke - ANH Training"},
 
 	{ "Vader_ANH;common", "tracks/Vader_ANH.wav",
     	StylePtr<Layers<
