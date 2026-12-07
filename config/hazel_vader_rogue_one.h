@@ -16,13 +16,6 @@ const unsigned int maxLedsPerStrip = 128;
 #define MOTION_TIMEOUT (3 * 60 * 1000)
 #define SA22C_TWIST_OFF
 #define ENABLE_SSD1306
-
-// Max 20 characters
-#define BLE_PASSWORD "your password"
-// Max 32 characters.
-#define BLE_NAME "Your Saber Name"
-// Max 9 characters
-#define BLE_SHORTNAME "Saber"            
 #endif
 
 #ifdef CONFIG_PROP
