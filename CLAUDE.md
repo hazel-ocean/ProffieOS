@@ -11,8 +11,9 @@
 
 - `overlay use . as proffie` from the repo root loads `mod.nu`, which loads
   `nushell/`.
-- `.env.nu` returns `{overlays: [mod.nu]}`, so a shell with the nuenv hook
-  loads the commands on entering the repo. Run `nuenv allow` once.
+- `.autoload.nu` returns `{overlays: [{path: mod.nu, name: proffie}]}`, so
+  a shell with the autoload hook loads the commands on entering the repo.
+  Run `autoload allow` once, and again after each edit to `.autoload.nu`.
 - `proffie board install` installs the Proffieboard board package. Run it
   once per machine. It needs `arduino-cli` or nix on the PATH.
 - `proffie board ports` lists connected boards.
