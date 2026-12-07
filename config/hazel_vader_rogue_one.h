@@ -50,6 +50,11 @@ public:
 
   bool Event2(enum BUTTON button, EVENT event, uint32_t modifiers) override {
     switch (EVENTID(button, event, modifiers)) {
+      // The stock prop handles this click even with nothing to do, and the
+      // button sends a saved click only if the first click goes unhandled.
+      case EVENTID(BUTTON_POWER, EVENT_FIRST_CLICK_SHORT, MODE_ON):
+        if (CheckShowColorCC()) break;
+        return false;
       // A saved click waits out the double-click window, so a double
       // click keeps its stock action. The stock menu flag is private, so
       // there is no menu check. Edit Mode is the only menu that runs while
