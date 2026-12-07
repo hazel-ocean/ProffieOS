@@ -17,11 +17,8 @@ const unsigned int maxLedsPerStrip = 128;
 #define FETT263_TRACK_PLAYER_NO_PROMPTS
 #define FETT263_SAY_BATTERY_PERCENT
 
-#define FETT263_TWIST_ON_NO_BM
-#define FETT263_TWIST_ON
 #define FETT263_TWIST_OFF
-#define FETT263_STAB_ON_NO_BM
-#define FETT263_STAB_ON
+#define FETT263_HOLD_BUTTON_OFF
 
 // #define FETT263_SWING_ON_SPEED 300
 // #define FETT263_SWING_ON_NO_BM
@@ -29,7 +26,6 @@ const unsigned int maxLedsPerStrip = 128;
 // #define FETT263_SWING_OFF
 
 #define MOTION_TIMEOUT (3 * 60 * 1000)
-#define FETT263_THRUST_ON
 #define FETT263_THRUST_OFF
 #define FETT263_MOTION_WAKE_POWER_BUTTON
 #define ENABLE_SSD1306
@@ -45,6 +41,31 @@ const unsigned int maxLedsPerStrip = 128;
 #ifdef CONFIG_PROP
 #include "../props/saber_fett263_buttons.h"
 
+// ProffieOS.ino includes CONFIG_PROP twice.
+#ifndef VADER_R1_BUTTONS_H
+#define VADER_R1_BUTTONS_H
+class VaderR1Buttons : public SaberFett263Buttons {
+public:
+  const char* name() override { return "VaderR1Buttons"; }
+
+  bool Event2(enum BUTTON button, EVENT event, uint32_t modifiers) override {
+    switch (EVENTID(button, event, modifiers)) {
+      // A saved click waits out the double-click window, so a double
+      // click keeps its stock action. The stock menu flag is private, so
+      // there is no menu check. Edit Mode is the only menu that runs while
+      // on, and this config does not enable it.
+      case EVENTID(BUTTON_POWER, EVENT_FIRST_SAVED_CLICK_SHORT, MODE_ON):
+        if (SaberBase::Lockup() || CheckShowColorCC()) return false;
+        SaberBase::DoClash();
+        return true;
+    }
+    return SaberFett263Buttons::Event2(button, event, modifiers);
+  }
+};
+#endif
+
+#undef PROP_TYPE
+#define PROP_TYPE VaderR1Buttons
 #endif
 
 #ifdef CONFIG_PRESETS
